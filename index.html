@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIGHKEY Reader Survey</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- jQuery & jQuery UI -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <a href="about.html"><img src="images/highkeylogotransparent.png" alt="HIGHKEY Logo"></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="fitness.html">Fitness</a></li>
+      <li><a href="mealprep.html">MealPrep</a></li>
+      <li><a href="therapy.html">Therapy</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>Reader Survey</h1>
+  <p>Drag and reorder the survey questions according to your preferences.</p>
+
+  <div class="buttons">
+    <button id="increase-text">Increase Text Size</button>
+    <button id="reset-text">Reset Text Size</button>
+    <button id="toggle-contrast">Toggle High Contrast</button>
+  </div>
+
+  <ul id="survey-list">
+    <li>How often do you exercise per week?</li>
+    <li>Do you follow a specific nutrition plan?</li>
+    <li>How important is mental wellness to you?</li>
+    <li>Would you like to receive coaching from HIGHKEY?</li>
+  </ul>
+</main>
+
+<footer>
+  <p>&copy; 2025 HIGHKEY. All Rights Reserved.</p>
+</footer>
+
+<script>
+  $(function() {
+    // Make survey list draggable & sortable
+    $("#survey-list").sortable();
+    $("#survey-list").disableSelection();
+
+    // Increase text size
+    $("#increase-text").click(function() {
+      $("body").css("font-size", function(i, val) {
+        return (parseFloat(val) + 2) + "px";
+      });
+    });
+
+    // Reset text size
+    $("#reset-text").click(function() {
+      $("body").css("font-size", "16px");
+    });
+
+    // Toggle high contrast mode
+    $("#toggle-contrast").click(function() {
+      $("body").toggleClass("high-contrast");
+    });
+  });
+</script>
+
+</body>
+</html>
